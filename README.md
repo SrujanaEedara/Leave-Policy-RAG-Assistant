@@ -1,149 +1,292 @@
-# Affine Offshore Leave Policy Enterprise RAG Product
+# Leave Policy RAG Assistant
 
-Production-grade, MNC Enterprise Retrieval-Augmented Generation (RAG) platform for the **Offshore Leave Policy - FY24** document, built with **React** (Vite), **FastAPI**, **LangChain**, **ChromaDB**, **Groq Cloud API** (`llama-3.3-70b-versatile`), and **HuggingFace Embeddings** (`all-MiniLM-L6-v2`).
+An enterprise-oriented Retrieval-Augmented Generation (RAG) application designed to simplify HR leave policy queries through natural language interactions. Built using Python, LangChain, ChromaDB, Groq Llama 3.3 70B, FastAPI, and React.
 
----
+The application retrieves relevant information from HR leave policy documents and generates context-grounded responses using Large Language Models.
 
-## 🏛️ Enterprise Architecture
+## Overview
 
-```
-                             +-----------------------------------+
-                             |  Offshore Leave Policy FY24 PDF   |
-                             +-----------------------------------+
-                                               |
-                                   (LangChain PyPDFLoader)
-                                               v
-                             +-----------------------------------+
-                             | RecursiveCharacterTextSplitter    |
-                             | (Chunk Sizes: 200, 500, 800)      |
-                             | (Overlap Tokens: 20, 50, 80)      |
-                             +-----------------------------------+
-                                               |
-                                (all-MiniLM-L6-v2 Embeddings)
-                                               v
-                             +-----------------------------------+
-                             |       ChromaDB Vector Store       |
-                             +-----------------------------------+
-                                               |
-                                        (Top-K=5 Chunks)
-                                               v
- +-----------------------+   HTTP   +------------------------------------+   HTTP   +----------------------+
- |  Enterprise React Web | <------> |  FastAPI REST Server (server.py)   | <------> | Groq Cloud Llama-70B |
- |  Frontend (Vite UI)   |   JSON   |  - /api/chat                       |   API    | RAG Intelligence     |
- |  Port 3000 / 8000     |          |  - /api/optimization               |          +----------------------+
- +-----------------------+          |  - /api/evaluation                 |
-                                    |  - /api/document                   |
-                                    +------------------------------------+
-```
+The Leave Policy RAG Assistant enables users to interact with organizational leave policies through a conversational interface.
 
----
+Instead of manually searching lengthy policy documents, users can ask questions in natural language and receive relevant answers based on retrieved document content.
 
-## 🌟 Enterprise Key Features
+The system integrates document processing, semantic embeddings, vector-based retrieval, and LLM-powered response generation into a unified application.
 
-1. **Enterprise React UI**: Modern Dark Glassmorphic MNC Interface built with **React**, **Lucide Icons**, and custom design tokens.
-2. **Interactive RAG Workspaces**:
-   - **💬 Live Chatbot**: Instant Q&A with expandable **Source Context Drawers**, query latency metrics, and quick prompt chips.
-   - **📊 Retrieval Optimization Matrix**: Interactive 3x3 grid comparison tables and visual metric scorecards.
-   - **🧪 RAG System Evaluation**: Metric breakdown scorecards for Context Precision (`79.7%`), Context Recall (`92.4%`), Faithfulness (`75.0%`), and Answer Relevancy (`88.5%`).
-   - **📄 Policy Explorer**: Searchable document reader.
-3. **Production FastAPI Backend**: Async REST API server with health monitoring, automatic rate-limiting retry handling, and static file hosting for production builds.
+## Key Features
 
----
+### 1. Retrieval-Augmented Generation (RAG)
+- PDF document ingestion using LangChain.
+- Text extraction and recursive character-based chunking.
+- Semantic embeddings using HuggingFace MiniLM.
+- Vector storage and similarity search using ChromaDB.
+- Top-K context retrieval.
+- Context-grounded response generation using Groq Llama 3.3 70B.
 
-## 📊 Benchmark Optimization Summary
+### 2. Interactive React Dashboard
 
-Empirically evaluated across **9 distinct configurations** of Chunk Sizes (`200`, `500`, `800`) and Overlap Tokens (`20`, `50`, `80`):
+The application includes multiple workspaces:
 
-- **Optimal Configuration Selected:** `Chunk Size = 200`, `Chunk Overlap = 50`
-- **Context Relevance:** `69.72%`
-- **Retrieval Quality:** `87.41%`
-- **Response Accuracy:** `66.54%`
-- **Avg Response Latency:** `0.697s`
+- **Live Chatbot:** Conversational interface for HR policy queries with source context and response latency information.
+- **Retrieval Optimization Matrix:** Comparison of different chunking configurations.
+- **RAG Evaluation Dashboard:** Visualization of retrieval and response evaluation metrics.
+- **Policy Explorer:** Searchable policy document exploration interface.
 
----
+### 3. FastAPI Backend
+- REST API integration between frontend and backend.
+- Integration with the RAG pipeline.
+- API endpoints for chatbot interactions and application functionality.
+- Support for production frontend hosting.
 
-## 🚀 Running the Production System
+### 4. Retrieval Optimization
 
-### Option A: Dual-Server Development Mode (Recommended for Dev)
+Evaluated different document chunking configurations to identify an effective retrieval setup.
 
-1. **Start FastAPI Backend (Port 8000)**:
-   ```bash
-   python server.py
-   ```
-
-2. **Start React Frontend (Port 3000)**:
-   ```bash
-   cd frontend
-   npm run dev -- --port 3000
-   ```
-   > Open `http://localhost:3000/` in your browser.
-
----
-
-### Option B: Single Production Host Mode (Served via FastAPI)
-
-1. **Build the Production React Bundle**:
-   ```bash
-   cd frontend
-   npm run build
-   cd ..
-   ```
-
-2. **Start the FastAPI Server**:
-   ```bash
-   python server.py
-   ```
-   > Open `http://localhost:8000/` in your browser. FastAPI automatically hosts the built React frontend bundle and backend REST API on port 8000!
-
----
-
-### Terminal Commands Reference
-
-| Action | Command |
+| Parameter | Configurations |
 |---|---|
-| Run Retrieval Optimization Grid Benchmark | `python -m src.optimize_retrieval` |
-| Run RAG System Metric Evaluation | `python -m src.evaluate_rag` |
-| Run Terminal CLI Chatbot | `python app.py` |
-| Build Production React Bundle | `cd frontend && npm run build` |
+| Chunk Sizes | 200, 500, 800 |
+| Chunk Overlap | 20, 50, 80 |
+| Total Configurations | 9 |
 
----
+Selected configuration:
+- Chunk Size: 200
+- Chunk Overlap: 50
 
-## 📁 Directory Structure
+## Technology Stack
 
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Frontend | React, Vite |
+| Backend | FastAPI |
+| RAG Framework | LangChain |
+| Large Language Model | Groq Llama 3.3 70B |
+| Vector Database | ChromaDB |
+| Embedding Model | HuggingFace all-MiniLM-L6-v2 |
+| Document Processing | PyPDFLoader |
+| Text Splitting | RecursiveCharacterTextSplitter |
+| API Communication | REST API |
+
+## System Architecture
+
+```text
+             HR Leave Policy PDF
+                     |
+                     v
+              PDF Document Loader
+                     |
+                     v
+          Recursive Character Splitter
+                     |
+                     v
+           HuggingFace Embeddings
+              (MiniLM-L6-v2)
+                     |
+                     v
+                ChromaDB
+               Vector Store
+                     |
+                     v
+              Top-K Retrieval
+                     |
+                     v
+             Relevant Context
+                     |
+                     v
+              Groq Llama 3.3
+                     |
+                     v
+             Generated Response
+                     |
+                     v
+              React Dashboard
 ```
-Affine_LeavePolicy_RAG/
-├── server.py                 # FastAPI Backend REST Server & Static React Host
-├── app.py                    # Terminal CLI Chatbot Interface
+
+## RAG Evaluation
+
+The project includes an evaluation dashboard with the following documented results:
+
+| Evaluation Metric | Score |
+|---|---:|
+| Context Precision | 79.7% |
+| Context Recall | 92.4% |
+| Faithfulness | 75.0% |
+| Answer Relevancy | 88.5% |
+
+### Retrieval Benchmark Results
+
+| Metric | Result |
+|---|---:|
+| Context Relevance | 69.72% |
+| Retrieval Quality | 87.41% |
+| Response Accuracy | 66.54% |
+| Average Response Latency | 0.697 seconds |
+
+*These figures represent the benchmark results documented for the project.*
+
+## Project Structure
+
+```text
+Leave-Policy-RAG-Assistant/
 │
-├── frontend/                 # Enterprise React Frontend App (Vite)
+├── frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── Navbar.jsx               # MNC Enterprise Header
-│   │   │   ├── Sidebar.jsx              # Categorized Quick Prompts & Specs
-│   │   │   ├── ChatWorkspace.jsx        # Conversational UI & Context Drawers
-│   │   │   ├── OptimizationMatrix.jsx   # 3x3 Benchmark Analytics & Tables
-│   │   │   ├── EvaluationDashboard.jsx  # RAG Metric Scorecards & Radar Plots
-│   │   │   └── DocumentExplorer.jsx     # Policy PDF Section Inspector
-│   │   ├── App.jsx                      # Main App & Tab Router
-│   │   └── index.css                    # Design System & Theme Tokens
+│   │   ├── App.jsx
+│   │   └── index.css
 │   └── package.json
 │
-├── src/                      # Core Python RAG & Vector Engine
-│   ├── config.py             # Settings, paths, optimal config manager
-│   ├── load_pdf.py           # LangChain PDF Loader
-│   ├── chunking.py           # Document Splitter
-│   ├── embeddings.py         # HuggingFace MiniLM Embeddings
-│   ├── vector_store.py       # ChromaDB Vector Store
-│   ├── rag_pipeline.py       # Groq RAG Chain & Retry Logic
-│   ├── eval_questions.py     # Representative Test Question Set
-│   ├── scoring.py            # Similarity Metrics
-│   ├── optimize_retrieval.py # 3x3 Retrieval Grid Search Runner
-│   ├── evaluate_rag.py       # RAG Metric Evaluator
-│   └── chatbot.py            # Chatbot Engine Class
+├── src/
+│   ├── config.py
+│   ├── load_pdf.py
+│   ├── chunking.py
+│   ├── embeddings.py
+│   ├── vector_store.py
+│   ├── rag_pipeline.py
+│   ├── eval_questions.py
+│   ├── scoring.py
+│   ├── optimize_retrieval.py
+│   ├── evaluate_rag.py
+│   └── chatbot.py
 │
-├── data/                     # Knowledge Base PDF
-├── results/                  # Generated CSVS, JSON summaries & configs
-├── chroma_db/                # ChromaDB Vector Storage
-├── requirements.txt          # Python Dependencies
-└── .env                      # API Credentials
+├── data/
+├── evaluation/
+├── app.py
+├── server.py
+├── requirements.txt
+└── README.md
 ```
+
+*Refer to the repository for the complete directory structure.*
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.10+
+- Node.js and npm
+- Git
+- Groq API key
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/SrujanaEedara/Leave-Policy-RAG-Assistant.git
+
+cd Leave-Policy-RAG-Assistant
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate the environment.
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Backend Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the project root directory.
+
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+Replace the placeholder with your actual API key.
+
+Never upload API keys or credentials to GitHub.
+
+### 5. Install Frontend Dependencies
+
+```bash
+cd frontend
+npm install
+cd ..
+```
+
+## Running the Application
+
+### Development Mode
+
+Start the FastAPI backend:
+
+```bash
+python server.py
+```
+
+Start the React frontend in another terminal:
+
+```bash
+cd frontend
+npm run dev -- --port 3000
+```
+
+Open the application:
+
+`http://localhost:3000`
+
+### Production Mode
+
+Build the frontend:
+
+```bash
+cd frontend
+npm run build
+cd ..
+```
+
+Start the backend:
+
+```bash
+python server.py
+```
+
+Open:
+
+`http://localhost:8000`
+
+## Additional Commands
+
+| Operation | Command |
+|---|---|
+| Run CLI Chatbot | `python app.py` |
+| Run Retrieval Optimization | `python -m src.optimize_retrieval` |
+| Run RAG Evaluation | `python -m src.evaluate_rag` |
+| Build Frontend | `cd frontend && npm run build` |
+| Start Backend | `python server.py` |
+
+## Future Enhancements
+
+- Support for multiple HR policy documents.
+- Improved retrieval and reranking strategies.
+- Conversation history and session management.
+- Role-based access control.
+- Expanded evaluation datasets.
+- Cloud deployment and containerization.
+
+## Acknowledgements
+
+Developed as part of an internship project at Affine, exploring the application of Generative AI and Retrieval-Augmented Generation for enterprise HR policy assistance.
+
+---
+
+**Project Name:** Leave Policy RAG Assistant  
+**Domain:** Generative AI | Natural Language Processing | Retrieval-Augmented Generation  
+**Primary Language:** Python
